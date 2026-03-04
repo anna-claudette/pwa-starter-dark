@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A zero-dependency, dark-themed Progressive Web App starter template. Clone, customize, ship.">
+  <meta name="theme-color" content="#0a0a0f">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="PWA Starter Dark">
+  <meta property="og:description" content="Zero-dependency, dark-themed PWA starter template. Clone, customize, ship.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="icons/icon-512.svg">
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="icons/icon-192.svg">
+
+  <title>PWA Starter Dark</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+
+    <!-- ============================================================
+         Header
+         ============================================================ -->
+    <header class="header">
+      <div class="container">
+        <a href="#/" class="header__brand">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12,2 22,8.5 22,15.5 12,22 2,15.5 2,8.5"/>
+            <line x1="12" y1="2" x2="12" y2="22"/>
+            <line x1="2" y1="8.5" x2="22" y2="8.5"/>
+            <line x1="2" y1="15.5" x2="22" y2="15.5"/>
+          </svg>
+          PWA Dark
+        </a>
+
+        <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+
+        <nav class="header__nav">
+          <a href="#/">Home</a>
+          <a href="#/components">Components</a>
+          <a href="#/about">About</a>
+          <button class="theme-toggle" aria-label="Toggle theme">
+            <span class="icon-sun" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            </span>
+            <span class="icon-moon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ============================================================
+         Main Content — Router outlet
+         ============================================================ -->
+    <main id="page-content"></main>
+
+    <!-- ============================================================
+         Footer
+         ============================================================ -->
+    <footer class="footer">
+      <div class="container flex justify-between items-center flex-wrap gap-md">
+        <span>Built with PWA Starter Dark</span>
+        <span>No dependencies. Just HTML, CSS & JS.</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- ==============================================================
+       Page Templates (hidden, used by the router)
+       ============================================================== -->
+
+  <!-- HOME PAGE -->
+  <template id="page-home">
+    <div class="hero container">
+      <h1 class="hero__title">Build fast. <span class="text-accent">Ship dark.</span></h1>
+      <p class="hero__subtitle">
+        A zero-dependency PWA starter with a complete dark design system.
+        No frameworks, no build tools &mdash; just open <code>index.html</code> and go.
+      </p>
+      <div class="hero__actions">
+        <a href="#/components" class="btn btn-primary btn-lg">View Components</a>
+        <a href="https://github.com/anna-claudette/pwa-starter-dark" class="btn btn-secondary btn-lg" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+
+    <section class="section container">
+      <div class="section__header">
+        <h2 class="section__title">Features</h2>
+        <p class="section__subtitle">Everything you need to start building.</p>
+      </div>
+      <div class="grid--3 grid">
+        <div class="card">
+          <div class="card__header">
+            <h3 class="card__title">Dark-First Design</h3>
+            <span class="card__badge">CSS</span>
+          </div>
+          <div class="card__body">
+            Complete design system with CSS custom properties. Dark and light themes with OS preference detection and manual toggle.
+          </div>
+        </div>
+        <div class="card">
+          <div class="card__header">
+            <h3 class="card__title">Offline Ready</h3>
+            <span class="card__badge">PWA</span>
+          </div>
+          <div class="card__body">
+            Service worker with cache-first strategy for static assets and network-first for API calls. Works offline out of the box.
+          </div>
+        </div>
+        <div class="card">
+          <div class="card__header">
+            <h3 class="card__title">IndexedDB Helper</h3>
+            <span class="card__badge">JS</span>
+          </div>
+          <div class="card__body">
+            Clean async wrapper around IndexedDB for local data persistence. Put, get, getAll, delete &mdash; no libraries needed.
+          </div>
+        </div>
+        <div class="card">
+          <div class="card__header">
+            <h3 class="card__title">Hash Router</h3>
+            <span class="card__badge">JS</span>
+          </div>
+          <div class="card__body">
+            Lightweight client-side router for single-page apps. Define routes, set an outlet, and navigate with hash links.
+          </div>
+        </div>
+        <div class="card">
+          <div class="card__header">
+            <h3 class="card__title">Toast & Modals</h3>
+            <span class="card__badge">UI</span>
+          </div>
+          <div class="card__body">
+            Built-in notification toasts and modal dialogs with confirm/cancel support. Accessible, animated, and easy to trigger.
+          </div>
+        </div>
+        <div class="card">
+          <div class="card__header">
+            <h3 class="card__title">Zero Dependencies</h3>
+            <span class="card__badge">DX</span>
+          </div>
+          <div class="card__body">
+            No npm, no bundler, no framework. Just vanilla HTML, CSS, and JavaScript. Clone it, open it, start building.
+          </div>
+        </div>
+      </div>
+    </section>
+  </template>
+
+  <!-- COMPONENTS PAGE -->
+  <template id="page-components">
+    <div class="section container">
+      <div class="section__header">
+        <h2 class="section__title">Component Showcase</h2>
+        <p class="section__subtitle">Interactive examples of every component in the design system.</p>
+      </div>
+
+      <!-- Buttons -->
+      <h3 class="mt-2xl mb-md">Buttons</h3>
+      <div class="flex flex-wrap gap-sm items-center">
+        <button class="btn btn-primary">Primary</button>
+        <button class="btn btn-secondary">Secondary</button>
+        <button class="btn btn-ghost">Ghost</button>
+        <button class="btn btn-danger">Danger</button>
+        <button class="btn btn-primary btn-sm">Small</button>
+        <button class="btn btn-primary btn-lg">Large</button>
+      </div>
+
+      <!-- Toasts -->
+      <h3 class="mt-2xl mb-md">Toast Notifications</h3>
+      <div class="flex flex-wrap gap-sm">
+        <button class="btn btn-secondary" data-action="toast-success">Success Toast</button>
+        <button class="btn btn-secondary" data-action="toast-warning">Warning Toast</button>
+        <button class="btn btn-secondary" data-action="toast-danger">Danger Toast</button>
+        <button class="btn btn-secondary" data-action="toast-info">Info Toast</button>
+      </div>
+
+      <!-- Modal -->
+      <h3 class="mt-2xl mb-md">Modal & Confirm</h3>
+      <div class="flex flex-wrap gap-sm">
+        <button class="btn btn-secondary" data-action="open-modal">Open Modal</button>
+        <button class="btn btn-secondary" data-action="confirm-dialog">Confirm Dialog</button>
+      </div>
+
+      <!-- Form Inputs -->
+      <h3 class="mt-2xl mb-md">Form Controls</h3>
+      <div class="grid--2 grid">
+        <div class="form-group">
+          <label class="form-label" for="demo-input">Text Input</label>
+          <input class="form-input" type="text" id="demo-input" placeholder="Enter something...">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="demo-email">Email</label>
+          <input class="form-input" type="email" id="demo-email" placeholder="you@example.com">
+          <span class="form-hint">We will never share your email.</span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="demo-select">Select</label>
+          <select class="form-select" id="demo-select">
+            <option value="">Choose an option...</option>
+            <option value="1">Option One</option>
+            <option value="2">Option Two</option>
+            <option value="3">Option Three</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="demo-textarea">Textarea</label>
+          <textarea class="form-textarea" id="demo-textarea" placeholder="Write a message..."></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-check">
+            <input type="checkbox" checked>
+            <span>Checkbox option</span>
+          </label>
+          <label class="form-check">
+            <input type="radio" name="demo-radio" checked>
+            <span>Radio option A</span>
+          </label>
+          <label class="form-check">
+            <input type="radio" name="demo-radio">
+            <span>Radio option B</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Cards Grid -->
+      <h3 class="mt-2xl mb-md">Card Grid</h3>
+      <div class="grid">
+        <div class="card">
+          <div class="card__header">
+            <h3 class="card__title">Project Alpha</h3>
+            <span class="card__badge">Active</span>
+          </div>
+          <div class="card__body">A sample card with header, body, and footer sections. Hover to see the lift effect.</div>
+          <div class="card__footer">
+            <button class="btn btn-primary btn-sm">Open</button>
+            <button class="btn btn-ghost btn-sm">Details</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card__header">
+            <h3 class="card__title">Project Beta</h3>
+            <span class="card__badge">Draft</span>
+          </div>
+          <div class="card__body">Cards auto-flow into a responsive grid. Resize the window to see them adapt.</div>
+          <div class="card__footer">
+            <button class="btn btn-primary btn-sm">Open</button>
+            <button class="btn btn-ghost btn-sm">Details</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card__header">
+            <h3 class="card__title">Project Gamma</h3>
+            <span class="card__badge">Archived</span>
+          </div>
+          <div class="card__body">The grid uses auto-fill with minmax for a truly fluid layout without breakpoint hacks.</div>
+          <div class="card__footer">
+            <button class="btn btn-primary btn-sm">Open</button>
+            <button class="btn btn-ghost btn-sm">Details</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Typography -->
+      <h3 class="mt-2xl mb-md">Typography</h3>
+      <div class="card">
+        <h1>Heading 1</h1>
+        <h2 class="mt-md">Heading 2</h2>
+        <h3 class="mt-md">Heading 3</h3>
+        <h4 class="mt-md">Heading 4</h4>
+        <p class="mt-md">Body text with <strong>bold</strong>, <em>italic</em>, <a href="#">links</a>, and <code>inline code</code>. All sizes use <code>clamp()</code> for fluid scaling.</p>
+        <p class="mt-md"><small>Small text for captions and hints.</small></p>
+        <pre class="mt-md"><code>// Code blocks are styled too
+const greeting = 'Hello, dark world!';
+console.log(greeting);</code></pre>
+      </div>
+    </div>
+  </template>
+
+  <!-- ABOUT PAGE -->
+  <template id="page-about">
+    <div class="section container" style="max-width: 700px;">
+      <h2 class="section__title">About</h2>
+      <p class="mt-lg text-muted">
+        PWA Starter Dark is a free, open-source template for building Progressive Web Apps
+        with zero dependencies. It provides a complete dark-first design system, offline support,
+        and lightweight JavaScript utilities &mdash; all in vanilla HTML, CSS, and JS.
+      </p>
+      <p class="mt-md text-muted">
+        The goal is simple: give you a solid, modern foundation so you can skip the boilerplate
+        and start building your actual app. No npm install, no webpack config, no framework lock-in.
+      </p>
+
+      <h3 class="mt-2xl mb-md">Quick Start</h3>
+      <pre><code>git clone https://github.com/anna-claudette/pwa-starter-dark.git
+cd pwa-starter-dark
+# Open index.html in your browser, or:
+python3 -m http.server 8000</code></pre>
+
+      <h3 class="mt-2xl mb-md">Stack</h3>
+      <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.5rem;">
+        <li class="flex gap-sm items-center"><strong class="text-accent">HTML</strong> <span class="text-muted">&mdash; Semantic app shell</span></li>
+        <li class="flex gap-sm items-center"><strong class="text-accent">CSS</strong> <span class="text-muted">&mdash; Custom properties design system</span></li>
+        <li class="flex gap-sm items-center"><strong class="text-accent">JS</strong> <span class="text-muted">&mdash; Router, IDB, toasts, modals</span></li>
+        <li class="flex gap-sm items-center"><strong class="text-accent">SW</strong> <span class="text-muted">&mdash; Offline-first service worker</span></li>
+      </ul>
+
+      <p class="mt-2xl">
+        <a href="https://github.com/anna-claudette/pwa-starter-dark" class="btn btn-primary" target="_blank" rel="noopener">View on GitHub</a>
+      </p>
+    </div>
+  </template>
+
+  <!-- ==============================================================
+       Demo Modal
+       ============================================================== -->
+  <div class="modal-backdrop" id="demo-modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal__header">
+        <h3 class="modal__title" id="modal-title">Example Modal</h3>
+        <button class="btn btn-ghost btn-icon" data-action="close-modal" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal__body">
+        <p>This is a modal dialog. It traps focus, closes on Escape or backdrop click, and prevents body scroll.</p>
+        <div class="form-group mt-lg">
+          <label class="form-label" for="modal-input">Your name</label>
+          <input class="form-input" type="text" id="modal-input" placeholder="Enter your name...">
+        </div>
+      </div>
+      <div class="modal__footer">
+        <button class="btn btn-secondary" data-action="close-modal">Cancel</button>
+        <button class="btn btn-primary" data-action="close-modal">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

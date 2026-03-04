@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="64" fill="#0a0a0f"/>
+  <rect x="24" y="24" width="464" height="464" rx="48" fill="none" stroke="#6e56cf" stroke-width="4"/>
+  <g transform="translate(256,256)">
+    <!-- Outer ring -->
+    <circle r="160" fill="none" stroke="#6e56cf" stroke-width="8" opacity="0.3"/>
+    <!-- Inner hexagon -->
+    <polygon points="0,-120 104,-60 104,60 0,120 -104,60 -104,-60" fill="none" stroke="#6e56cf" stroke-width="6" opacity="0.6"/>
+    <!-- Center diamond -->
+    <polygon points="0,-60 52,0 0,60 -52,0" fill="#6e56cf" opacity="0.9"/>
+    <!-- Center dot -->
+    <circle r="12" fill="#e0def4"/>
+  </g>
+</svg>
